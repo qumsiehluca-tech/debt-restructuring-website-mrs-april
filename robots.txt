@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://aprilstonelaw.com/sitemap.xml
+Sitemap: https://www.aprilhstonepa.com/sitemap.xml
