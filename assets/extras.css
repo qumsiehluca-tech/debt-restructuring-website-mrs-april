@@ -1,0 +1,44 @@
+/* Styles for the proposed sections. Anything marked [hidden] stays off. */
+[hidden]{display:none!important}
+
+/* call-me form (homepage) */
+.callme{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.callme-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:2rem}
+.x-field{display:block;margin-bottom:1.1rem}
+.x-field>span{display:block;font-size:.82rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.x-field input,.x-field select{
+  width:100%;padding:.78rem .85rem;background:var(--field);border:1px solid var(--line-strong);
+  border-radius:var(--radius);color:var(--ink);font-family:var(--body);font-size:16px;
+}
+.x-field input:focus,.x-field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.x-field input.bad{border-color:var(--danger)}
+.x-err{color:var(--danger);font-size:.85rem;font-weight:500;min-height:1.4em}
+.callme-card .btn{width:100%}
+.x-note{font-size:.8rem;color:var(--muted);margin-top:1rem;line-height:1.55}
+.x-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* business types + reviews */
+.biz-list{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.biz-list li{border:1px solid var(--line);border-left:2px solid var(--accent);border-radius:var(--radius);padding:1.1rem 1.3rem;color:var(--ink);font-weight:500;background:var(--surface)}
+.review p{font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--ink)}
+.review footer{margin-top:1.1rem;font-size:.88rem;color:var(--muted)}
+.review-note{margin-top:1.6rem;font-size:.85rem;color:var(--muted)}
+
+/* phone-only bar along the bottom */
+.callbar{display:none}
+@media(max-width:980px){
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:.6rem;padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .callbar:not(:has(a:not([hidden]))){display:none}
+  .callbar .btn{flex:1;padding:.85rem .5rem}
+  body:has(.callbar a:not([hidden])) .footer{padding-bottom:6rem}
+  .callme{grid-template-columns:1fr;gap:1.8rem}
+  .biz-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){.biz-list{grid-template-columns:1fr}}
+
+/* privacy + terms */
+.doc h2{font-size:1.6rem;margin:2.2rem 0 .6rem}
+.doc p,.doc li{margin-bottom:.8rem}
+.doc ul{padding-left:1.3rem}
+.doc-draft{border:1px solid var(--accent);background:var(--accent-soft);border-radius:var(--radius);padding:1rem 1.2rem;color:var(--ink);font-weight:500}
+.footer-base .foot-legal a{text-decoration:underline;margin-right:.9rem}
