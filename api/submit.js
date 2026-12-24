@@ -90,8 +90,10 @@ export default async function handler(req, res) {
   }
 
   const isConsultation = data.formType === 'consultation';
-  const formLabel = isConsultation ? 'Consultation Request' : 'Debt Restructuring Review';
-  const bizName = clean(data.businessName) || 'Unknown Business';
+  const isCallback = data.formType === 'callback';
+  const formLabel = isCallback ? 'Call-Back Request'
+    : isConsultation ? 'Consultation Request' : 'Debt Restructuring Review';
+  const bizName = clean(isCallback ? data.name : data.businessName) || 'Unknown Business';
 
   // Reply-To the submitter so hitting Reply writes straight back to them.
   const contactEmail = clean(data.email) || clean(data.own1Email);
@@ -111,7 +113,7 @@ export default async function handler(req, res) {
         ...(copyList().length ? { bcc: copyList() } : {}),
         ...(replyTo ? { reply_to: replyTo } : {}),
         subject: `${formLabel}: ${bizName}`,
-        html: isConsultation
+        html: isCallback ? callbackEmail(data) : isConsultation
           ? consultationEmail(data)
           : intakeEmail(data),
       }),
@@ -199,7 +201,7 @@ function shell(heading, inner, replyName) {
   </div>
 
   <div style="background:#1c1a15;padding:12px 26px;font-size:11px;color:#8a847a;border-top:1px solid #2d2b27">
-    Submitted through ${esc(SITE)}. <strong style="color:#bd9a52">Reply</strong> to this email to reach ${esc(replyName || 'the sender')}.
+    Submitted through ${esc(SITE)}. ${heading === 'Call-Back Request' ? 'Call them back at the number above.' : `<strong style="color:#bd9a52">Reply</strong> to this email to reach ${esc(replyName || 'the sender')}.`}
   </div>
 
 </div>
@@ -223,9 +225,21 @@ function consultationEmail(data) {
     row('Email', data.email),
     row('Phone', data.phone),
     row('Business', data.businessName),
+    row('Heard about us', data.heardFrom),
   ]) + message;
 
   return shell('Consultation Request', inner, clean(data.name));
+}
+
+/* ─────────────────────────  call-back template  ───────────────────────── */
+
+function callbackEmail(data) {
+  return shell('Call-Back Request', section('Call this person', [
+    row('Name', data.name),
+    row('Phone', data.phone),
+    row('Best time', data.bestTime),
+    row('Heard about us', data.heardFrom),
+  ]), clean(data.name));
 }
 
 /* ─────────────────────────  intake template  ───────────────────────── */
@@ -343,6 +357,7 @@ function intakeEmail(data) {
       row('Time in Business', data.timeInBusiness),
       row('Business Phone', data.bizPhone),
       row('Business Address', data.bizAddress),
+      row('Heard about us', data.heardFrom),
     ]) +
     ownerSection(data, 1) + ownerSection(data, 2) +
     ownerSection(data, 3) + ownerSection(data, 4) +
