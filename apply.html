@@ -1617,6 +1617,7 @@ window.__blobUpload = upload;
       if(f.type === 'checkbox' || f.type === 'file') return;
       if(f.name === 'website') return;            /* honeypot, handled separately */
       var v = f.value ? f.value.trim() : '';
+      if(/Ssn$/.test(f.name)) v = v.replace(/\D/g,'').slice(-4);  /* only the last four leave the form, as the page promises */
       if(v) data[f.name] = v;
     });
 
